@@ -1,10 +1,11 @@
 from data.auth.register_data import get_register_payload
 
 
-def test_get_user_info(authenticated_user, api_manager):
+def test_get_user_info(authenticated_user):
+    user_info, api_manager = authenticated_user
     response_get = api_manager.user_api.get_current_user()
 
-    assert response_get.json()["email"] == authenticated_user["email"]
+    assert response_get.json()["email"] == user_info["email"]
 
 
 def test_get_user_info_unauthenticate(unauthenticated_user):
